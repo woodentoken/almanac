@@ -826,4 +826,47 @@ body.dark-mode .modal {
   hyphens: auto;
 }
 
+.poems {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 700px;
+  padding: 32px 32px 100px 32px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.poems h1 {
+  font-size: 28px;
+  margin: 0px;
+}
+.poems h2 {
+  font-size: 20px;
+  margin: 24px 0px 8px 0px;
+}
+.poems h2:first-child {
+  margin-top: 0px;
+}
+.poems ul {
+  list-style: none;
+  margin: 0px;
+  padding: 0px;
+}
+.poems li {
+  display: flex;
+  margin-bottom: 6px;
+}
+.poems li time {
+  flex: 0 0 70px;
+}
+.poems time {
+  opacity: 0.6;
+}
+.poems a:hover,
+.poems .back {
+  text-decoration: underline;
+}
+.poems .back {
+  display: inline-block;
+  margin-top: 24px;
+}
+
 /*# sourceMappingURL=styles.css.map */

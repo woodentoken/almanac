@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}{{ poem.title }} - almanac photography{% endblock %}
+
+{% block content %}
+<article class="poems">
+  <h1>{{ poem.title }}</h1>
+  <time datetime="{{ poem.date }}">{{ poem.date }}</time>
+  {{ content|safe }}
+</article>
+{% endblock %}

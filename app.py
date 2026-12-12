@@ -24,6 +24,8 @@ from werkzeug.utils import secure_filename
 GOOGLE_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz4WU-9_xsTaQ4XwMyn6JuZF8SpskYg9L8o4xmPKjTxlV9Yowcx0DV5ULwlrJ_Mmh0_AQ/exec"
 SECRET_TOKEN = "goldbug"
 
+POEMS_DIR = Path(__file__).parent / "poems"
+
 app = Flask(__name__)
 
 load_dotenv()  # This loads variables from .env in dev only
@@ -135,6 +137,50 @@ def blog_post(slug):
     )
 
 
+# --- Poems ---
+def load_poems():
+    """Read poems/*.md (TOML front matter between +++ lines), newest first."""
+    poems = []
+    for path in POEMS_DIR.glob("*.md"):
+        _, front_matter, body = path.read_text(encoding="utf-8").split("+++\n", 2)
+        meta = tomllib.loads(front_matter)
+        poems.append(
+            {
+                "slug": path.stem,
+                "title": meta["title"],
+                "date": meta["date"],
+                "body": body,
+            }
+        )
+    poems.sort(key=lambda p: p["title"])
+    poems.sort(key=lambda p: p["date"], reverse=True)
+    return poems
+
+
+def render_poem(body):
+    # Poems end lines with a backslash to force a line break, which
+    # python-markdown only understands as two trailing spaces.
+    body = re.sub(r"\\$", "  ", body, flags=re.MULTILINE)
+    return markdown.markdown(body, extensions=["smarty"])
+
+
+@app.route("/poems")
+def poems_index():
+    years = [
+        (year, list(poems))
+        for year, poems in groupby(load_poems(), key=lambda p: p["date"].year)
+    ]
+    return render_template("poems.html", years=years)
+
+
+@app.route("/poems/<slug>")
+def poem(slug):
+    for p in load_poems():
+        if p["slug"] == slug:
+            return render_template("poem.html", poem=p, content=render_poem(p["body"]))
+    abort(404)
+
+
 # --- Run server ---
 if __name__ == "__main__":
     if USE_LIVERELOAD:
@@ -142,6 +188,7 @@ if __name__ == "__main__":
 
         server = Server(app.wsgi_app)
         server.watch("templates/**/*.html")
+        server.watch("poems/*.md")
         server.watch("static/css/**/*.css")
         server.watch("static/js/**/*.js")
         server.serve(port=5500)
