@@ -1,5 +1,5 @@
 +++
-title = 'green red road hill'
+title = 'green red hill'
 date = 2019-08-16
 +++
 I drove west to Utah\
