@@ -1,6 +1,6 @@
 +++
-title = "sailboats"
-data = 2026-11-03
+title = 'sailboats'
+date = 2026-11-03
 +++
 
 god wants you to own a sailboat
