@@ -226,7 +226,7 @@ img {
   position: fixed;
   left: 20px;
   top: 140px;
-  font-size: 22px;
+  font-size: 24px;
   z-index: 1000;
   display: flex;
   flex-direction: column;
@@ -483,7 +483,7 @@ body.dark-mode .modal {
   top: 15px;
   right: 35px;
   color: #fff;
-  font-size: 40px;
+  font-size: 32px;
   font-weight: bold;
   transition: 0.3s;
   opacity: 0;
@@ -692,14 +692,14 @@ body.dark-mode .modal {
 }
 .email-form input {
   width: 300px;
-  font-size: 18px;
+  font-size: 20px;
   border: none;
   border-bottom: 1px solid var(--text-color);
   background-color: var(--bg-color);
   color: var(--text-color);
 }
 .email-form button {
-  font-size: 16px;
+  font-size: 20px;
   color: var(--bg-color);
   background-color: var(--text-color);
   border: none;
