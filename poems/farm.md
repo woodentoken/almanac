@@ -1,6 +1,6 @@
 +++
 title = 'farm'
-date = 2023-05-03
+year = 2023
 +++
 imagine
 having a memory of a farm\

@@ -1,6 +1,6 @@
 +++
 title = "aleph"
-date = 2026-12-01
+year = 2026
 +++
 
 thunder  

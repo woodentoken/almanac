@@ -1,6 +1,6 @@
 +++
 title = 'glass'
-date = 2023-03-10
+year = 2023
 +++
 
 caution explicit  

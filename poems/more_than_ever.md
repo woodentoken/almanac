@@ -1,6 +1,6 @@
 +++
 title = 'more than ever'
-date = 2020-03-28
+year = 2020
 +++
 
 Writing to feel better\

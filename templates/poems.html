@@ -9,7 +9,6 @@
   <ul>
     {% for poem in poems %}
     <li>
-      <time datetime="{{ poem.date }}">{{ poem.date.strftime("%b") }} {{ poem.date.day }}</time>
       <a href="{{ url_for('poem', slug=poem.slug) }}">{{ poem.title }}</a>
     </li>
     {% endfor %}

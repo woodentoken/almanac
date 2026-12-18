@@ -1,9 +1,9 @@
 +++
 title = 'sailboats'
-date = 2026-11-03
+year = 2026
 +++
 
-Buddha wants you to own a sailboat.  
+the Buddha wants you to own a sailboat.  
 not a picture of one.  
 locked off the coastline of New ______  
 no anyone, captain, crew  

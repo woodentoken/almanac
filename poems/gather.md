@@ -1,6 +1,6 @@
 +++
 title = 'gather'
-date = 2019-12-30
+year = 2019
 +++
 
 gather yourself,\

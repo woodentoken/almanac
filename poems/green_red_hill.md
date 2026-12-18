@@ -1,6 +1,6 @@
 +++
 title = 'green red hill'
-date = 2019-08-16
+year = 2019
 +++
 I drove west to Utah\
 there was fog and a farm\

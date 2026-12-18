@@ -1,6 +1,6 @@
 +++
 title = 'town'
-date = 2026-11-13
+year = 2026
 +++
 there's a tree\
 in a field

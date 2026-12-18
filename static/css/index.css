@@ -854,12 +854,6 @@ body.dark-mode .modal {
   display: flex;
   margin-bottom: 6px;
 }
-.poems li time {
-  flex: 0 0 70px;
-}
-.poems time {
-  opacity: 0.6;
-}
 .poems a:hover,
 .poems .back {
   text-decoration: underline;

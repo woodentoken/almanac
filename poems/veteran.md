@@ -1,6 +1,6 @@
 +++
 title = 'Afghanistan veteran'
-date = 2023-09-28
+year = 2023
 +++
 
 honking at the moon.

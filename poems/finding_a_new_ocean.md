@@ -1,11 +1,11 @@
 +++
 title = 'finding a new ocean'
-date = 2026-10-27
+year = 2026
 +++
 
 one morning, I will wake up tired\
-seeing warm light in the corner of my eye\
-and laughing at sad movies.
+warm light in the corners of my vision\
+laughing at sad movies.
 
 floorboards and I carry old sounds\
 leading me to the next room\

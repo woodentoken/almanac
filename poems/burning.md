@@ -1,6 +1,6 @@
 +++
 title = 'burning'
-date = 2023-05-03
+year = 2023
 +++
 
 blood that can only cool  

@@ -1,6 +1,6 @@
 +++
 title = "mother's day"
-date = 2020-05-10
+year = 2020
 +++
 
 Thinking

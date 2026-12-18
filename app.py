@@ -1,28 +1,27 @@
 import os
 import re
 import tomllib
+from datetime import datetime
 from itertools import groupby
 from pathlib import Path
 
+import markdown
 import psycopg2
-from datetime import datetime
-from dotenv import load_dotenv
 import requests
-
+from dotenv import load_dotenv
 from flask import (
     Flask,
+    abort,
     flash,
+    make_response,
     redirect,
     render_template,
     request,
-    url_for,
-    abort,
     send_from_directory,
-    make_response,
+    url_for,
 )
-from flask_sqlalchemy import SQLAlchemy
 from flask_mail import Mail, Message
-import markdown
+from flask_sqlalchemy import SQLAlchemy
 from werkzeug.utils import secure_filename
 
 GOOGLE_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz4WU-9_xsTaQ4XwMyn6JuZF8SpskYg9L8o4xmPKjTxlV9Yowcx0DV5ULwlrJ_Mmh0_AQ/exec"
@@ -152,12 +151,12 @@ def load_poems():
             {
                 "slug": path.stem,
                 "title": meta["title"],
-                "date": meta["date"],
+                "year": meta["year"],
                 "body": body,
             }
         )
     poems.sort(key=lambda p: p["title"])
-    poems.sort(key=lambda p: p["date"], reverse=True)
+    poems.sort(key=lambda p: p["year"], reverse=True)
     return poems
 
 
@@ -172,7 +171,7 @@ def render_poem(body):
 def poems_index():
     years = [
         (year, list(poems))
-        for year, poems in groupby(load_poems(), key=lambda p: p["date"].year)
+        for year, poems in groupby(load_poems(), key=lambda p: p["year"])
     ]
     return render_template("poems.html", years=years)
 
