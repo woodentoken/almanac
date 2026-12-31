@@ -5,7 +5,7 @@ year = 2026
 
 the Buddha wants you to own a sailboat.  
 not a picture of one.  
-locked off the coastline of New ______  
+locked off the coastline of--
 no anyone, captain, crew  
 white on Prussian Blue  
 
