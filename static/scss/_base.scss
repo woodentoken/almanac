@@ -33,9 +33,6 @@ body::before {
   /* behind all content */
 }
 
-.content {
-  height: 100vh;
-}
 
 h1,
 h2,
@@ -87,15 +84,6 @@ img {
   display: flex;
   flex-direction: column;
 }
-
-// #fullImage {
-//   opacity: 0.2;
-//   transition: opacity 0.33s ease-in;
-// }
-
-// #fullImage.loaded {
-//   opacity: 1;
-// }
 
 .series {
   display: flex;

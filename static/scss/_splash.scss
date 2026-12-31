@@ -75,8 +75,22 @@
 }
 
 @media only screen and (max-width: 800px) {
+  // Pin to the screen rather than the body, so the image still fills the full
+  // height when content overflows or the mobile address bar collapses
+  .splash-layer {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 100vh;
+    height: 100lvh;
+  }
+
   .splash {
     .menu-container {
+
+      a {
+        margin: 5px;
+      }
+
       .nav-links {
         flex-direction: column;
         align-items: center;
@@ -94,7 +108,7 @@
 
       a {
         font-size: 24px;
-        margin: 6px;
+        margin: 5px;
       }
     }
   }

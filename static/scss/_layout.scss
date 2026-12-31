@@ -8,7 +8,6 @@
 .container {
   display: flex;
   flex-direction: row;
-  height: 100px;
 
   .blade {
     position: sticky;
@@ -114,7 +113,7 @@
     justify-content: start;
     align-items: start;
     width: 100%;
-    height: 100vh;
+    padding: 25px 0px 15px 0px;
   }
 }
 
@@ -131,7 +130,6 @@
 .wrapper {
   display: flex;
   margin: auto;
-  padding: 30px;
 }
 
 .icon {
@@ -411,6 +409,11 @@ body.dark-mode .modal {
 }
 
 @media (max-width: 700px) {
+  .body {
+    display: flex;
+    direction: column;
+  }
+
   .container {
     flex-direction: column;
 
@@ -418,7 +421,7 @@ body.dark-mode .modal {
       position: relative;
       display: flex;
       align-items: center;
-      padding: 0px;
+      padding: 20px 0px;
       top: 0px;
       min-height: 350px;
       left: 0px;
@@ -438,6 +441,7 @@ body.dark-mode .modal {
         text-align: center;
         left: 0px;
         top: 40px;
+        padding: 10px 0px 20px 0px;
 
         .menu-container {
           justify-content: center;
@@ -451,10 +455,6 @@ body.dark-mode .modal {
 
         .spacer {
           display: none;
-        }
-
-        a {
-          margin: 6px;
         }
       }
     }
@@ -486,13 +486,9 @@ body.dark-mode .modal {
     }
   }
 
-  .body {
-    padding-bottom: 80px;
-  }
-
   .sticky-footer {
     visibility: visible;
-    position: fixed;
+    position: relative;
     bottom: 0;
     left: 0;
     background-color: var(--bg-color);
@@ -503,6 +499,7 @@ body.dark-mode .modal {
     align-items: center;
     z-index: 1000;
     padding: 10px 0px 10px 0px;
+    margin-top: auto;
 
     button {
       margin: 12px;
