@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const modalImg = document.getElementById("fullImage");
   const modalSpinner = document.getElementById("modalSpinner");
   const prevBtn = document.getElementById("prevBtn");
+  const closeBtn = document.getElementById("closeBtn");
   const nextBtn = document.getElementById("nextBtn");
   const caption = document.getElementById("caption");
   const images = document.querySelectorAll(".grid-item");
@@ -124,6 +125,10 @@ document.addEventListener("DOMContentLoaded", function () {
   nextBtn.onclick = function () {
     loadImage((currentIndex + 1) % images.length);
   };
+
+  closeBtn.onclick = function () {
+    closeModal();
+  }
 
   // close modal when clicking outside of image
   window.onclick = function (event) {
