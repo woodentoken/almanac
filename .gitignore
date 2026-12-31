@@ -3,7 +3,6 @@ __pycache__/
 *.py[cod]
 *$py.class
 static/images
-static/css
 url.txt
 
 # no need to track generated css files
