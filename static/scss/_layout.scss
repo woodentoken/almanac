@@ -408,7 +408,9 @@ body.dark-mode .modal {
   }
 }
 
-@media (max-width: 700px) {
+// Landscape phones are wider than 700px but far too short for the fixed side
+// blade, so they share the stacked mobile layout (tweaked further below)
+@media (max-width: 700px), #{$phone-landscape} {
   .body {
     display: flex;
     direction: column;
@@ -558,6 +560,106 @@ body.dark-mode .modal {
     button {
       margin: auto;
     }
+  }
+}
+
+@media #{$phone-landscape} {
+  // Compact header: logo and title on one line, menu as a single row
+  .container .blade {
+    min-height: 0;
+    padding: 12px 0px 4px 0px;
+
+    .title {
+      top: 0px;
+      max-width: none;
+      font-size: $font-medium;
+    }
+
+    .main-menu {
+      top: 0px;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 4px 0px 0px 0px;
+      font-size: $font-small;
+
+      .collapsible {
+        display: none;
+      }
+    }
+  }
+
+  // Two columns instead of one oversized column. The side inset is a margin,
+  // not padding: Masonry positions tiles absolutely, and percentage widths of
+  // absolute elements resolve against the padding box, so padding would make
+  // tiles too wide (lost gutter, overflow on the right)
+  .masonry {
+    width: calc(100% - 2 * #{$grid-pad});
+    margin: 0px $grid-pad;
+    padding: 16px 0px 0px 0px;
+  }
+
+  .grid-sizer,
+  .grid-item,
+  .grid-item--series {
+    width: calc((100% - #{$grid-pad}) / 2);
+    padding: 0px 0px $grid-pad 0px;
+  }
+
+  .grid-item--bigger {
+    width: 100%;
+    padding: 0px 0px $grid-pad 0px;
+  }
+
+  // Series tiles are plain floats (not Masonry items), so they need their own
+  // gutter. Children are: grid-sizer, then tiles, so even children sit left
+  .grid-item--series:nth-child(even) {
+    margin-right: $grid-pad;
+  }
+
+  // Modal: previous/next become side columns so the image gets the full height
+  .modal {
+    flex-direction: row;
+    align-items: stretch;
+    height: 100vh;
+    height: 100dvh;
+
+    .modal-wrapper {
+      display: contents;
+    }
+  }
+
+  .modal-shell {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: 100%;
+  }
+
+  .modal-content {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .nav-btn {
+    align-items: center;
+    padding: 0px 16px;
+  }
+
+  #prevBtn {
+    order: 0;
+  }
+
+  #nextBtn {
+    order: 2;
+  }
+
+  #closeBtn {
+    position: absolute;
+    top: 12px;
+    right: 0px;
+    z-index: 20;
   }
 }
 

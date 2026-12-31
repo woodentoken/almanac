@@ -24,3 +24,6 @@ $font-large: 32px;
   --bg-color: #{$light-bg};
   --text-color: #{$light-text};
 }
+
+// Phones held sideways: short viewport, wider than the 700px mobile breakpoint
+$phone-landscape: "(orientation: landscape) and (max-height: 500px)";
